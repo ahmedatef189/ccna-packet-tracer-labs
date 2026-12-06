@@ -51,12 +51,14 @@ Dial plan: the first digit picks the site. `1...` is Site A, `2...` is Site B. E
 |------|--------|
 | [configs/SW-A.txt](configs/SW-A.txt) | Switch A (VLANs, trunk, voice ports, PoE) |
 | [configs/CME-A.txt](configs/CME-A.txt) | Router A (subinterfaces, DHCP option 150, telephony-service, ephones, dial-peer) |
+| [configs/SW-B.txt](configs/SW-B.txt) | Switch B (same build, Site B values) |
+| [configs/CME-B.txt](configs/CME-B.txt) | Router B (same build, Site B values, subnets 10.20.x.x) |
 
 Site B is the same build with different numbers (SW-B, CME-B): subnets 10.20.x.x, WAN 10.0.0.2/30, extensions 2001 and 2002, route `ip route 10.10.0.0 255.255.0.0 10.0.0.1`, and a dial-peer `1...` with `session target ipv4:10.0.0.1`.
 
 ## IMPORTANT: the MAC addresses are placeholders
 
-The MACs in `CME-A.txt` (`0001.C7AA.0001` and `0001.C7AA.0002`) are **examples, not real values**. Your phones will have different MACs. If you paste the config as-is, the phones register without a line or a number. Replace them first (next section).
+The MACs in `CME-A.txt` (`0001.C7AA.0001` and `0001.C7AA.0002`) and in `CME-B.txt` (`0001.C7BB.0001` and `0001.C7BB.0002`) are **examples, not real values**. Your phones will have different MACs. If you paste the config as-is, the phones register without a line or a number. Replace them first (next section).
 
 ## Steps
 
@@ -69,7 +71,7 @@ Follow in order. Save the `.pkt` after each step that works.
 5. **telephony-service.** `max-ephones 4`, `max-dn 4`, `ip source-address 10.10.10.1 port 2000`. See `configs/CME-A.txt`.
 6. **Replace the MACs, then create ephone-dn and ephone.** See the next section.
 7. **Watch a phone register.** Use Fast Forward Time. Expect `%IPPHONE-6-REGISTER ... has registered.`
-8. **Build Site B.** Same commands with the Site B values from the tables above.
+8. **Build Site B.** Same commands with the Site B values from the tables above. See `configs/SW-B.txt` and `configs/CME-B.txt`.
 9. **Check routing between sites.** `ping 10.0.0.2` and `ping 10.20.10.1` from CME-A must work before you add dial-peers.
 10. **Dial-peers and first call.** CME-A: `dial-peer voice 2000 voip`, pattern `2...`, target `ipv4:10.0.0.2`. CME-B: `dial-peer voice 1000 voip`, pattern `1...`, target `ipv4:10.0.0.1`. Dial 2001 from phone 1001.
 

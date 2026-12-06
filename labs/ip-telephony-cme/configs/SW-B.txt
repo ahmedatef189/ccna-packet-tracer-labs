@@ -1,0 +1,27 @@
+hostname SW-B
+!
+vlan 10
+ name VOICE
+vlan 20
+ name DATA
+!
+interface range FastEthernet0/1 - 2
+ description IP phones
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 10
+ power inline auto
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ description PC-B
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet0/24
+ description uplink to CME-B
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+end
