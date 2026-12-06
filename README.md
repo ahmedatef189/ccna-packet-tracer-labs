@@ -1,6 +1,6 @@
 # ccna-packet-tracer-labs
 
-Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. One lab is finished; thirteen are scaffolded with full briefs and are being built.
+Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. One lab is finished; thirteen are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
 
 ## Labs
 
@@ -20,6 +20,19 @@ Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder und
 | [Automation and REST APIs](labs/12-automation-rest) | Controllers, RESTCONF and NETCONF, YANG, Python, Ansible (design exercise, no Packet Tracer build) | Diagram only | Planned | Not yet added |
 | [Capstone: Troubleshooting](labs/13-capstone-troubleshooting) | Full two-site build plus six faults to inject and diagnose | 4x 2911, 3 switches, WLC, AP, server, 4 hosts | Planned | Not yet added |
 | [IP Telephony with CME](labs/ip-telephony-cme) | Two sites, four IP phones, cross-site calls with dial-peers | 2x 2811, 2x 3560-24PS, 4x IP Phone 7960 | Done | [ip-telephony-cme.pkt](labs/ip-telephony-cme/ip-telephony-cme.pkt) |
+
+## Portfolio scenarios
+
+Four scenarios written as client work rather than as exercises. Each one starts from a customer and a requirement in their own words, then attaches a test to every requirement. They sit outside the numbered sequence because each one combines topics from several labs at once.
+
+Three are Packet Tracer builds. The Zabbix one runs outside Packet Tracer on a Linux VM with emulated or real Cisco devices, and it is the strongest operations item in the repo.
+
+| Scenario | Topic | Devices | Status | Packet Tracer file |
+|----------|-------|---------|--------|--------------------|
+| [Branch Office Build](labs/scenario-branch-office) | Three user VLANs plus servers and management, voice VLAN, DHCP from the router, NAT overload, OSPF to head office, guest ACL | 3x 2911, 2x 2960-24TT, 1x Server, 2x IP Phone 7960, 4x PC | Planned | Not yet added |
+| [Campus Redundancy](labs/scenario-campus-redundancy) | Redundant links, EtherChannel, per-VLAN STP root placement, HSRP gateway pair, WLC with corporate and guest SSIDs | 2x 3560-24PS, 2x 2960-24TT, 2x 2911, 1x WLC-3504, 2x AP, 1x Server, 3x PC, 2x Laptop | Planned | Not yet added |
+| [Site-to-Site VPN](labs/scenario-site-to-site-vpn) | GRE tunnel with keepalives, routing between the sites, IPsec over GRE, what breaks a tunnel and how to prove it is up | 3x 2911, 2x 2960-24TT, 1x Server, 2x PC | Planned | Not yet added |
+| [Zabbix Monitoring](labs/scenario-zabbix-monitoring) | Linux VM running Zabbix, SNMP v2c on the Cisco devices, templates, triggers that fire, a dashboard | 1x Ubuntu VM, 2x 2911, 2x 2960-24TT, 1x app VM | Planned | Not applicable (runs outside Packet Tracer) |
 
 ## How to open a lab in Packet Tracer
 
@@ -47,6 +60,8 @@ labs/<lab-name>/
 To add a lab, write the brief first, because the brief is the design. Then build it in Packet Tracer, save the `.pkt` and a screenshot into the folder, export the device configs into `configs/`, and add a row to the table above with its status.
 
 A `.pkt` is opened in Packet Tracer 8.2.2. Check that the file opens and runs there before you commit it, since a file saved by a newer version may not open in 8.2.2.
+
+Scenario folders under `labs/scenario-*` follow the same shape: a `README.md` brief, the build file, the `configs/` folder and a screenshot. What differs is the brief. A lab brief starts from a topic; a scenario brief starts from a customer and a requirement in their words, and it ends with the tests that prove the requirement is met. A scenario that is not a Packet Tracer build keeps the same folder shape too, with the setup notes in place of the `.pkt`.
 
 ## Author
 
