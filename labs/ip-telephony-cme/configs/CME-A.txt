@@ -1,0 +1,71 @@
+! NOTE: the MAC addresses below are PLACEHOLDERS. Replace them with the MACs
+! read from your own switch (show mac address-table interface Fa0/1 and Fa0/2).
+!
+hostname CME-A
+!
+no ip domain-lookup
+!
+interface FastEthernet0/0
+ description trunk to SW-A
+ no shutdown
+!
+interface FastEthernet0/0.10
+ description voice VLAN 10
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+!
+interface FastEthernet0/0.20
+ description data VLAN 20
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+!
+interface FastEthernet0/1
+ description WAN to CME-B
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+!
+ip route 10.20.0.0 255.255.0.0 10.0.0.2
+!
+ip dhcp excluded-address 10.10.10.1 10.10.10.9
+ip dhcp excluded-address 10.10.20.1 10.10.20.9
+!
+ip dhcp pool VOICE-A
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ option 150 ip 10.10.10.1
+!
+ip dhcp pool DATA-A
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+!
+telephony-service
+ max-ephones 4
+ max-dn 4
+ ip source-address 10.10.10.1 port 2000
+!
+ephone-dn 1
+ number 1001
+ name Reception
+!
+ephone-dn 2
+ number 1002
+ name Office
+!
+ephone 1
+ device-security-mode none
+ mac-address 0001.C7AA.0001
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 0001.C7AA.0002
+ type 7960
+ button 1:2
+!
+dial-peer voice 2000 voip
+ description calls to Site B
+ destination-pattern 2...
+ session target ipv4:10.0.0.2
+!
+end

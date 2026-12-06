@@ -1,0 +1,6 @@
+# Packet Tracer backup files
+*.pkt.bak
+*.bak
+
+# macOS
+.DS_Store
