@@ -17,6 +17,7 @@ The point of the lab is that you can predict which port blocks and why, then cha
 - Make an access port come up instantly with PortFast, and protect it with BPDU Guard.
 - Bundle two links into a LACP EtherChannel and confirm it is a single port-channel, not two links.
 - Show that an EtherChannel is one STP link: STP does not block half a bundle.
+- Put the three switches in VTP server, client and transparent mode, and explain the configuration revision number before it explains itself to you.
 
 ## Devices to place
 
@@ -133,6 +134,59 @@ Concepts to be able to explain: default priority 32768 plus VLAN ID decides the 
 | Root bridge is not the switch you expected | Priority was never set, so MAC address broke the tie | `show spanning-tree root` on all three |
 | Bundle up but no traffic passes | Port-channel is not a trunk, or members are access ports | `show interfaces port-channel 1 switchport` |
 | Reconvergence takes 30+ seconds every time | PortFast missing on host ports | `show spanning-tree interface Fa0/1` |
+
+## VTP: sharing the VLAN database
+
+VTP lets one switch own the VLAN database and the other switches copy it over the trunk. It is not on the CCNA 200-301 exam (VTP v1 and v2 were dropped with the older blueprint), but every Catalyst switch ships with it enabled in server mode, and it is a common reason a VLAN exists on one switch and not the next. Ten minutes on this topology is worth it.
+
+A switch accepts an advertisement only when the domain name and password match and the revision number in the advertisement is higher than its own, and when it does, it replaces the **whole** VLAN database, not just the VLAN that changed. That is the fact to carry away.
+
+| Mode | Create VLANs | Sends advertisements | Learns from them | Used for |
+|------|--------------|----------------------|------------------|----------|
+| Server | Yes | Yes | Yes | The default mode; the one place VLANs are authored. |
+| Client | No | Yes, forwards what it learns | Yes | Access switches that should not hold their own VLAN list. |
+| Transparent | Yes, locally only | No, forwards in v2 | No | A switch you do not want VTP to touch. |
+
+```
+SW1(config)# vtp mode server
+SW1(config)# vtp domain CCNA-LAB02
+SW1(config)# vtp password labs02
+SW2(config)# vtp mode client
+SW2(config)# vtp domain CCNA-LAB02
+SW2(config)# vtp password labs02
+SW3(config)# vtp mode transparent
+SW3(config)# vtp domain CCNA-LAB02
+SW3(config)# vtp password labs02
+```
+
+### Steps
+
+1. Before you change anything, run `show vtp status` on all three switches and write down the mode, the domain and the configuration revision. The domain is null and the mode is server on all three, which is why the VLANs from the earlier steps stayed on the switch you built them on.
+2. On SW1 set `vtp mode server`, domain `CCNA-LAB02` and password `labs02`. Do the same on SW2 with `vtp mode client` and on SW3 with `vtp mode transparent`. Set the domain by hand on the client too: a client with a null domain adopts the first domain it hears.
+3. Create a VLAN on SW1 that nothing uses, `vlan 40` named `VTP-TEST`, and save. Within a few seconds `show vlan brief` on SW2 lists VLAN 40 with no ports, and `show vlan brief` on SW3 does not list it at all.
+4. Compare `show vtp status` on SW1 and SW2: the same `Configuration Revision` and the same `Number of existing VLANs`. That is the copy that just happened.
+5. VLAN 40 carries no traffic yet because it is not in `switchport trunk allowed vlan 10,20,99`. Add it on the trunks with `switchport trunk allowed vlan add 40` if you want to see the difference between the database and the data plane, then delete VLAN 40 on SW1 and watch it disappear from SW2.
+6. Reset the revision before a switch joins the domain: move it to a throwaway domain and back (`vtp domain RESET`, then `vtp domain CCNA-LAB02`), or on hardware erase `vlan.dat` and reload. A switch with a higher revision than the domain erases the VLAN database of every switch it reaches.
+
+### Verification
+
+| Command | Question | Healthy sign |
+|---------|----------|--------------|
+| `show vtp status` on all three | Which mode, which domain, whose database is newer? | Server, Client, Transparent, all on `CCNA-LAB02` |
+| `show vtp status` on SW1 and SW2 | Did the client copy the server's database? | Same `Configuration Revision` and the same VLAN count |
+| `show vlan brief` on SW1 and SW2 | Is the VLAN really there? | VLAN 40 VTP-TEST listed on both, with no ports |
+| `show vlan brief` on SW3 | Did transparent mode do what you asked? | No VLAN 40; VLANs 10, 20 and 99 untouched |
+| `show vtp password` | Is the password what you think it is? | The same string on all three switches |
+
+### Common problems
+
+| Symptom | Usual cause | How to prove it |
+|---------|-------------|-----------------|
+| A VLAN created on SW1 never appears on SW2 | Domain names differ, or SW2 is in transparent mode | `show vtp status` on both, compare domain and mode |
+| The VLAN appears but nothing in it crosses the triangle | The VLAN is not in the trunk's allowed list | `show interfaces trunk`, second block, VLAN missing |
+| VLANs vanish from several switches at once | A switch with a higher revision joined the domain | `show vtp status` on each switch; the newest revision wins |
+| A client refuses `vlan 40` | Clients cannot create VLANs; that is the mode working | `show vtp status` shows `VTP Operating Mode: Client` |
+| Nothing propagates at all | The inter-switch link is not a trunk, so no advertisements cross | `show interfaces trunk` on both ends |
 
 ## Files
 
