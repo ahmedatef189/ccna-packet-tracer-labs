@@ -2,7 +2,7 @@
 
 Three switches in a triangle, a deliberate loop, and the two ways Cisco gear deals with it: Spanning Tree picks which link stays blocked, and EtherChannel turns parallel links into one logical link instead of blocking them.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshots are in this folder.
 
 ## What this lab covers
 
@@ -192,11 +192,13 @@ SW3(config)# vtp password labs02
 
 | File | What it is |
 |------|------------|
-| `02-stp-etherchannel.pkt` | The finished Packet Tracer file: three switches, working LACP bundle, SW1 as root, PortFast and BPDU Guard on host ports. |
-| `screenshot.png` | One screenshot showing `show spanning-tree vlan 10` with the blocked port, next to `show etherchannel summary` with both members bundled. |
+| `02-stp-etherchannel-vtp.pkt` | The finished Packet Tracer file: three switches, working LACP bundle, SW1 as root, PortFast and BPDU Guard on host ports, VTP server/client/transparent in domain `CCNA-LAB02`. |
+| `lab-02-vtp-verification.jpg` | `show vtp status` on all three switches: SW1 server, SW2 client, SW3 transparent, domain `CCNA-LAB02`, configuration revision 3. |
+| `lab-02-etherchannel-verification.jpg` | `show etherchannel port-channel` on SW1 and SW2: `Po1` up with LACP, `Fa0/23` and `Fa0/24` both Active. |
+| `lab-02-stp-verification.jpg` | `show spanning-tree vlan 10` on all three switches: SW1 `This bridge is the root` at priority 24576, SW2 `Po1` Root FWD and `Fa0/22` Desg FWD, SW3 `Fa0/21` Root FWD and `Fa0/22` Altn BLK. |
 | `configs/` | Device configs as plain text (`SW1.txt`, `SW2.txt`, `SW3.txt`). |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The steps above are enough to rebuild the lab from scratch if you want the practice.
 
 ## Author
 
