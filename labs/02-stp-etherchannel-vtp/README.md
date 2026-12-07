@@ -1,6 +1,6 @@
-# STP and EtherChannel
+# STP, EtherChannel and VTP
 
-Three switches in a triangle, a deliberate loop, and the two ways Cisco gear deals with it: Spanning Tree picks which link stays blocked, and EtherChannel turns parallel links into one logical link instead of blocking them.
+Three switches in a triangle, a deliberate loop, and the two ways Cisco gear deals with it: Spanning Tree picks which link stays blocked, and EtherChannel turns parallel links into one logical link instead of blocking them. VTP distributes VLAN information between switches in server, client and transparent modes.
 
 Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshots are in this folder.
 
