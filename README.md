@@ -1,6 +1,6 @@
 # ccna-packet-tracer-labs
 
-Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. One lab is finished; thirteen are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
+Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. Two of the thirteen numbered labs are finished; the other eleven are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
 
 ## Labs
 
