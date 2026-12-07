@@ -29,6 +29,8 @@ The lab also shows what a trunk does to frames: tags added on egress, tags strip
 
 ## Topology
 
+![Topology](diagram.png)
+
 ```
 PC-A --- Fa0/1  SW1  Fa0/24 --------- Fa0/24  SW2  Fa0/1 --- PC-C
 PC-B --- Fa0/2         |                        |    Fa0/2 --- PC-D
