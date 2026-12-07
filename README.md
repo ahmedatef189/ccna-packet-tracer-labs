@@ -6,7 +6,7 @@ Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder und
 
 | Lab | Topic | Devices | Status | Packet Tracer file |
 |-----|-------|---------|--------|--------------------|
-| [VLANs and Trunking](labs/01-vlans-trunking) | VLANs, 802.1Q trunks, native VLAN, router-on-a-stick | 2x 2960, 1x 2811, 4x PC, 1x Server | Planned | Not yet added |
+| [VLANs and Trunking](labs/01-vlans-trunking) | VLANs, 802.1Q trunks, native VLAN, router-on-a-stick | 2x 2960, 1x 2811, 4x PC, 1x Server | Done | [lab-01-vlans-trunking.pkt](labs/01-vlans-trunking/lab-01-vlans-trunking.pkt) |
 | [STP and EtherChannel](labs/02-stp-etherchannel) | Root bridge election, port roles, PortFast, LACP bundles | 3x 2960, 3x PC | Planned | Not yet added |
 | [Static Routing](labs/03-static-routing) | Next-hop and exit-interface statics, default route, floating static | 3x 2911, 3x 2960, 3x PC | Planned | Not yet added |
 | [OSPF Single Area](labs/04-ospf-single-area) | Area 0, neighbours, DR/BDR, passive interfaces, cost | 3x 2911, 3x 2960, 2x PC | Planned | Not yet added |

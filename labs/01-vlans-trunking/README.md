@@ -2,7 +2,7 @@
 
 Split one physical switch network into three VLANs, carry them between two switches on an 802.1Q trunk, and route between the VLANs with a router on a stick.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Completed lab. The submitted Packet Tracer file and verification screenshot are included below. The screenshot records successful pings between 192.168.10.11 (VLAN 10) and 192.168.30.11 (VLAN 30), with 0% packet loss.
 
 ## What this lab covers
 
@@ -135,11 +135,11 @@ Concepts to be able to explain: why an access port must be in the same VLAN as t
 
 | File | What it is |
 |------|------------|
-| `01-vlans-trunking.pkt` | The finished Packet Tracer file, with all VLANs, trunks and subinterfaces configured and every ping in the steps working. |
-| `screenshot.png` | One screenshot of the working lab: the topology with green links, plus a successful cross-VLAN ping on a PC's command prompt. |
+| `lab-01-vlans-trunking.pkt` | Submitted Packet Tracer project file. |
+| `lab-01-vlans-verification.png` | Topology and successful ping output between VLAN 10 and VLAN 30, with 0% loss. |
 | `configs/` | The device configs as plain text, one file per device (`SW1.txt`, `SW2.txt`, `R1.txt`). |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The submitted project and verification screenshot are stored in this folder.
 
 ## Author
 
