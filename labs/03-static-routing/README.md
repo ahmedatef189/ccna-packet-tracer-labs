@@ -2,7 +2,7 @@
 
 Three routers, three LANs, and a triangular set of links. You build the reachability by hand with static routes, then make one path a backup that only shows up when the primary dies.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshots are in this folder.
 
 ## What this lab covers
 
@@ -144,10 +144,12 @@ Concepts to be able to explain: connected routes have AD 0 and always beat a sta
 | File | What it is |
 |------|------------|
 | `03-static-routing.pkt` | The finished Packet Tracer file with all static, default and floating routes configured and the failover tested. |
-| `screenshot.png` | One screenshot of `show ip route` on R1 before and after the primary link is shut down, showing the floating route take over. |
-| `configs/` | Device configs as plain text (`R1.txt`, `R2.txt`, `R3.txt`). |
+| `lab-03-tracert-verification.jpg` | `tracert` from PC-A, PC-B and PC-C: the full path across the three LANs, each remote LAN reached in two router hops through R2. |
+| `lab-03-routing-table-verification.jpg` | `show ip route static` on R1, R2 and R3: every static in the table, with R1's floating route to 192.168.30.0/24 absent while the primary path is up. |
+| `lab-03-failover-verification.jpg` | The failover test with R1 G0/0 shut down: R1 installs `S 192.168.30.0/24 [200/0] via 10.0.13.2`, PC-A still pings PC-C over R3, and PC-A to PC-B fails because that path went down with the link. |
+| `diagram.png` | The topology diagram used in this brief. |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The steps above are enough to rebuild the lab from scratch if you want the practice.
 
 ## Author
 
