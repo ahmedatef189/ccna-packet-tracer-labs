@@ -146,7 +146,6 @@ Concepts to be able to explain: connected routes have AD 0 and always beat a sta
 | `03-static-routing.pkt` | The finished Packet Tracer file with all static, default and floating routes configured and the failover tested. |
 | `lab-03-tracert-verification.jpg` | `tracert` from PC-A, PC-B and PC-C: the full path across the three LANs, each remote LAN reached in two router hops through R2. |
 | `lab-03-routing-table-verification.jpg` | `show ip route static` on R1, R2 and R3: every static in the table, with R1's floating route to 192.168.30.0/24 absent while the primary path is up. |
-| `lab-03-failover-verification.jpg` | The failover test with R1 G0/0 shut down: R1 installs `S 192.168.30.0/24 [200/0] via 10.0.13.2`, PC-A still pings PC-C over R3, and PC-A to PC-B fails because that path went down with the link. |
 | `diagram.png` | The topology diagram used in this brief. |
 
 The steps above are enough to rebuild the lab from scratch if you want the practice.
