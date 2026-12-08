@@ -1,6 +1,6 @@
 # ccna-packet-tracer-labs
 
-Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. Three of the thirteen numbered labs are finished; the other ten are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
+Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. Four of the thirteen numbered labs are finished; the other nine are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
 
 ## Labs
 
@@ -9,7 +9,7 @@ Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder und
 | [VLANs and Trunking](labs/01-vlans-trunking) | VLANs, 802.1Q trunks, native VLAN, router-on-a-stick | 2x 2960, 1x 2811, 4x PC, 1x Server | Done | [lab-01-vlans-trunking.pkt](labs/01-vlans-trunking/lab-01-vlans-trunking.pkt) |
 | [STP, EtherChannel and VTP](labs/02-stp-etherchannel-vtp) | Root bridge election, port roles, PortFast, LACP bundles, VTP server/client/transparent | 3x 2960, 3x PC | Done | [02-stp-etherchannel-vtp.pkt](labs/02-stp-etherchannel-vtp/02-stp-etherchannel-vtp.pkt) |
 | [Static Routing](labs/03-static-routing) | Next-hop and exit-interface statics, default route, floating static | 3x 2911, 3x 2960, 3x PC | Done | [03-static-routing.pkt](labs/03-static-routing/03-static-routing.pkt) |
-| [OSPF Single Area](labs/04-ospf-single-area) | Area 0, neighbours, DR/BDR, passive interfaces, cost | 3x 2911, 3x 2960, 2x PC | Planned | Not yet added |
+| [OSPF Single Area](labs/04-ospf-single-area) | Area 0, neighbours, DR/BDR, passive interfaces, cost | 3x 2911, 3x 2960, 2x PC | Done | [04-ospf-single-area.pkt](labs/04-ospf-single-area/04-ospf-single-area.pkt) |
 | [DHCP, NAT and ACLs](labs/05-dhcp-nat-acl) | DHCP pools and relay, NAT overload, static NAT, standard and extended ACLs | 2x 2911, 2x 2960, 2x PC, 1x Server | Planned | Not yet added |
 | [HSRP and FHRP](labs/06-hsrp-fhrp) | Virtual gateway, priority, preempt, interface tracking, failover | 3x 2911, 1x 2960, 2x PC | Planned | Not yet added |
 | [Port Security and DAI](labs/07-port-security-dai) | Sticky MACs, violation modes, DHCP snooping, ARP inspection | 1x 3560, 1x 2911, 3x PC, 1x Server | Planned | Not yet added |

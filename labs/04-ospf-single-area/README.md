@@ -2,7 +2,7 @@
 
 Three routers on one shared segment plus two LANs, all in OSPF area 0. You replace the hand-written routes from the previous lab with a dynamic routing protocol and then look at what OSPF actually decided: neighbours, DR and BDR, metrics, and which networks made it into the database.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshots are in this folder.
 
 ## What this lab covers
 
@@ -145,11 +145,12 @@ Concepts to be able to explain: the `network` command enables OSPF on interfaces
 
 | File | What it is |
 |------|------------|
-| `04-ospf-single-area.pkt` | The finished Packet Tracer file: three routers in area 0, R2 as DR, LANs advertised, metrics as configured. |
-| `screenshot.png` | One screenshot of `show ip ospf neighbor` with the DR, BDR and DROTHER states visible, plus `show ip route ospf` showing the remote LANs. |
-| `configs/` | Device configs as plain text (`R1.txt`, `R2.txt`, `R3.txt`). |
+| `04-ospf-single-area.pkt` | The finished Packet Tracer file: three routers in area 0, loopbacks as router IDs, both LANs advertised, adjacencies full on the shared segment. |
+| `lab-04-tracert-verification.jpg` | `tracert` and `ping` from PC-A and PC-B: the path across the shared segment in two router hops, 0% packet loss in both directions. |
+| `lab-04-ospf-verification.jpg` | `show ip ospf neighbor`, `show ip ospf interface brief`, `show ip protocols`, `show ip ospf database` and `show ip route ospf` on R1, R2 and R3, with the DR, BDR and DROTHER states visible. |
+| `diagram.png` | The topology diagram used in this brief. |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The steps above are enough to rebuild the lab from scratch if you want the practice.
 
 ## Author
 
