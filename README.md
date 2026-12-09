@@ -1,6 +1,6 @@
 # ccna-packet-tracer-labs
 
-Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. Five of the thirteen numbered labs are finished; the other eight are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
+Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder under `labs/` with a brief, the Packet Tracer file, the device configs and a screenshot. Six of the thirteen numbered labs are finished; the other seven are scaffolded with full briefs and are being built. Four portfolio scenarios sit alongside the numbered labs, written as client work rather than as exercises.
 
 ## Labs
 
@@ -11,7 +11,7 @@ Cisco Packet Tracer labs for CCNA practice. Each lab lives in its own folder und
 | [Static Routing](labs/03-static-routing) | Next-hop and exit-interface statics, default route, floating static | 3x 2911, 3x 2960, 3x PC | Done | [03-static-routing.pkt](labs/03-static-routing/03-static-routing.pkt) |
 | [OSPF Single Area](labs/04-ospf-single-area) | Area 0, neighbours, DR/BDR, passive interfaces, cost | 3x 2911, 3x 2960, 2x PC | Done | [04-ospf-single-area.pkt](labs/04-ospf-single-area/04-ospf-single-area.pkt) |
 | [DHCP, NAT and ACLs](labs/05-dhcp-nat-acl) | DHCP pools and relay, NAT overload, static NAT, standard and extended ACLs | 2x 2911, 2x 2960, 2x PC, 1x Server | Done | [05-dhcp-nat-acl.pkt](labs/05-dhcp-nat-acl/05-dhcp-nat-acl.pkt) |
-| [HSRP and FHRP](labs/06-hsrp-fhrp) | Virtual gateway, priority, preempt, interface tracking, failover | 3x 2911, 1x 2960, 2x PC | Planned | Not yet added |
+| [HSRP and FHRP](labs/06-hsrp-fhrp) | Virtual gateway, priority, preempt, interface tracking, failover | 3x 2911, 1x 2960, 2x PC | Done | [06-hsrp-fhrp.pkt](labs/06-hsrp-fhrp/06-hsrp-fhrp.pkt) |
 | [Port Security and DAI](labs/07-port-security-dai) | Sticky MACs, violation modes, DHCP snooping, ARP inspection | 1x 3560, 1x 2911, 3x PC, 1x Server | Planned | Not yet added |
 | [Network Services](labs/08-network-services) | DNS, NTP, syslog, TFTP config backup, SNMP, SSH | 2x 2911, 1x 2960, 1x Server, 1x PC | Planned | Not yet added |
 | [IPv6 and OSPFv3](labs/09-ipv6-ospfv3) | Dual stack, SLAAC, link-local addresses, OSPFv3 | 2x 2911, 2x 2960, 2x PC | Planned | Not yet added |

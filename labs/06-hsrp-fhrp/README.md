@@ -2,7 +2,7 @@
 
 Two routers share one virtual gateway address on the office LAN, so the PCs keep their default gateway when the active router dies.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshot are in this folder.
 
 ## What this lab covers
 
@@ -136,11 +136,11 @@ Concepts to be able to explain: the virtual MAC is `0000.0c07.ac` plus the group
 
 | File | What it is |
 |------|------------|
-| `06-hsrp-fhrp.pkt` | The finished Packet Tracer file: HSRP group 10 on both gateways, preemption on, failover tested. |
-| `screenshot.png` | One screenshot of `show standby brief` on both routers after a failover, showing R2 active, plus a continuous ping from a PC. |
-| `configs/` | Device configs as plain text (`R1.txt`, `R2.txt`, `ISP.txt`). |
+| `06-hsrp-fhrp.pkt` | The finished Packet Tracer file: HSRP group 10 on both gateways, preemption on, and R1 tracking GigabitEthernet0/1 with a decrement of 10. |
+| `lab-06-hsrp-verification.jpg` | `show standby brief` and `show standby` on R1 and R2, `show interfaces` on both, `arp -a` on PC-A and the topology. R1 active with priority 110, R2 standby with 100, virtual IP 192.168.10.1 with virtual MAC `0000.0c07.ac0a`, and PC-A's default gateway resolving to that virtual MAC. |
+| `diagram.png` | The topology diagram used in this brief. |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The steps above are enough to rebuild the lab from scratch if you want the practice.
 
 ## Author
 
