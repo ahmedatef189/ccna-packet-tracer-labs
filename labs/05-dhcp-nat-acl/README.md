@@ -2,7 +2,7 @@
 
 An office network with two internal subnets, a router doing DHCP and NAT overload, one server published to the outside, and access control lists deciding who can reach what.
 
-Planned lab, written for Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the screenshot are added once the lab is built.
+Finished lab, built and verified in Packet Tracer 8.2.2 (also fine on 9.0.0). The `.pkt` file and the verification screenshot are in this folder.
 
 ## What this lab covers
 
@@ -154,10 +154,10 @@ Concepts to be able to explain: why the NAT ACL uses a wildcard mask and permits
 | File | What it is |
 |------|------------|
 | `05-dhcp-nat-acl.pkt` | The finished Packet Tracer file: both DHCP pools, the relay, NAT overload, static NAT and both ACLs working. |
-| `screenshot.png` | One screenshot showing `show ip nat translations` with a dynamic entry and the static entry, plus a successful ping from R2 to the published server. |
-| `configs/` | Device configs as plain text (`R1.txt`, `R2.txt`). |
+| `lab-05-dhcp-nat-acl-verification.jpg` | `show ip dhcp binding`, `show ip dhcp pool`, `show ip nat translations`, `show ip nat statistics`, `show access-lists` and `show ip route` on R1 and R2, plus `ipconfig /all` on PC-A and SRV1, over the topology. Both clients bound, the static and dynamic NAT entries, the ACL hit counts and the default route toward the ISP. |
+| `diagram.png` | The topology diagram used in this brief. |
 
-Both files are added to this folder once the lab is built. Until then the steps above are enough to build it from scratch.
+The steps above are enough to rebuild the lab from scratch if you want the practice.
 
 ## Author
 
